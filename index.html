@@ -265,15 +265,17 @@ h1,h2,h3,p{margin:0}
   .clock-stage.nudge-d .clock-body,.clock-stage.nudge-u .clock-body{transform:none}
   .clock-stage.nudge-d .clock-main{transform:translateY(-12px)}.clock-stage.nudge-u .clock-main{transform:translateY(12px)}
   .clock-main{transition:transform .25s ease-out}
-  .clock-main{top:104px}
-  .flip{height:min(120px,15vh)}.flip .num{font-size:min(120px,15vh)}
-  .clk-label{font-size:26px;margin-top:4px}
-  .clk-desc{font-size:13px;line-height:1.7;min-height:0}
-  .clk-wave{height:44px;margin-top:4px}
-  .clk-pill{font-size:16px;padding:6px 16px;margin-top:6px}
-  .clock-phone{position:absolute;left:50%;top:auto;bottom:14px;transform:translateX(-50%)}
-  .clock-phone .phone{width:clamp(96px,calc((100vh - 400px) * .46),44vw);padding:5px;border-radius:26px}
-  .clock-phone .phone img{border-radius:21px}
+  .clock-main{top:100px}
+  .flip{height:56px}.flip .num{font-size:56px}
+  .clk-label{font-size:20px;margin-top:2px}
+  .clk-desc{font-size:12px;line-height:1.6;min-height:0;margin-top:4px}
+  .clk-wave{position:absolute;right:0;top:8px;height:40px;margin:0;gap:4px}.clk-wave i{width:6px}
+  .clk-pill{position:absolute;right:0;top:12px;font-size:13px;padding:5px 12px;margin:0}
+  .clock-phone{position:absolute;left:50%;top:auto;bottom:46px;transform:translateX(-50%)}
+  .clock-phone .phone{width:clamp(120px,calc((100vh - 290px) * .462),74vw);padding:5px;border-radius:30px}
+  .clock-phone .phone img{border-radius:25px}
+  .cue{left:50%;transform:translateX(-50%);bottom:10px;flex-direction:row;align-items:center;gap:8px}
+  .cue-n{font-size:16px}.cue-n b{font-size:20px}
   .okite{flex-direction:column;justify-content:center;gap:2vh;padding-top:80px}
   .okite .v{font-size:min(24vw,15vh);line-height:1}.okite .v br{display:none}
   .okite .num{font-size:min(20vw,11vh)}.okite img{width:min(56vw,30vh);border-width:6px}
@@ -282,6 +284,10 @@ h1,h2,h3,p{margin:0}
   .score .num{font-size:min(44vw,22vh)}.score .u{font-size:24px}.score .bars i{width:18vw}
   .score img{width:min(40vw,22vh)}
   .ghost-clock{display:none}
+}
+@media (max-width:767px) and (max-height:760px){
+  .clk-desc{display:none}
+  .clock-phone .phone{width:clamp(120px,calc((100vh - 250px) * .462),74vw)}
 }
 
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.shot{opacity:1!important;transform:none!important}}
