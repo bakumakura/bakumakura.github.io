@@ -176,7 +176,7 @@ h1,h2,h3,p{margin:0}
 @keyframes blinkc{50%{opacity:.15}}
 .hero-body{z-index:1}
 .clock{height:720vh;position:relative;background:var(--ink)}
-.clock-stage{position:sticky;top:0;height:100vh;overflow:hidden;color:var(--paper);background:var(--ink);transition:background .8s}
+.clock-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:none;overscroll-behavior:none;color:var(--paper);background:var(--ink);transition:background .8s}
 .clock-stage.warm{background:linear-gradient(#1A1640,#4A2E5C)}
 .eyebrow{position:absolute;left:50%;top:28px;transform:translateX(-50%);font-weight:900;font-size:15px;letter-spacing:.2em;opacity:.7}
 .tl{position:absolute;left:4vw;top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5.6vh}
@@ -194,8 +194,8 @@ h1,h2,h3,p{margin:0}
 .clock-body,.okite,.score{transition:transform .25s ease-out}
 .clock-stage.nudge-d .clock-body{transform:translate(-50%,calc(-50% - 14px))}.clock-stage.nudge-u .clock-body{transform:translate(-50%,calc(-50% + 14px))}
 .clock-stage.nudge-d .okite,.clock-stage.nudge-d .score{transform:translateY(-14px)}.clock-stage.nudge-u .okite,.clock-stage.nudge-u .score{transform:translateY(14px)}
-.clk-label,.clk-desc{transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
-.clock-main.swap .clk-label,.clock-main.swap .clk-desc{opacity:0;transform:translateY(16px)}
+.clk-label,.clk-desc{transition:opacity .17s ease-out,transform .17s ease-out}
+.clock-main.swap .flip .num,.clock-main.swap .clk-label,.clock-main.swap .clk-desc{opacity:0;transform:translateY(-8px)}
 .tl li{position:relative;opacity:.4;transition:opacity .4s}
 .tl button{all:unset;display:flex;align-items:center;gap:16px;cursor:pointer;padding:6px 12px 6px 0;border-radius:999px;color:inherit}
 .tl li:hover{opacity:.85}
@@ -211,7 +211,7 @@ h1,h2,h3,p{margin:0}
 .clock-body{position:absolute;top:50%;left:calc(50% + 90px);transform:translate(-50%,-50%);display:flex;align-items:center;gap:min(6vw,96px)}
 .clock-main{position:relative;width:min(40vw,580px)}
 .flip{height:min(19vw,290px);overflow:hidden;position:relative}
-.flip .num{display:block;white-space:nowrap;font-size:min(19vw,290px);color:var(--gold);transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s,color .6s}
+.flip .num{display:block;white-space:nowrap;font-size:min(19vw,290px);color:var(--gold);transition:transform .17s ease-out,opacity .17s ease-out,color .4s}
 .flip .num.out{transform:translateY(-100%);opacity:0}
 .flip .num.pre{transform:translateY(60%);opacity:0;transition:none}
 .clock-stage.warm .flip .num{color:var(--coral)}
@@ -220,8 +220,8 @@ h1,h2,h3,p{margin:0}
 .clk-wave{display:flex;gap:7px;align-items:center;height:110px;margin-top:6px;opacity:0;transition:opacity .4s}
 .clk-wave i{width:11px;border-radius:4px;background:var(--coral);animation:eq 1s ease-in-out infinite;animation-delay:var(--d)}
 .clock-stage.s2 .clk-wave{opacity:1}
-.clk-pill{display:inline-block;margin-top:14px;background:var(--coral);color:var(--ink);font-weight:900;font-size:22px;border-radius:999px;padding:8px 22px;opacity:0;transform:scale(.8);transition:.4s cubic-bezier(.3,1.6,.5,1)}
-.clock-stage.s3 .clk-pill{opacity:1;transform:none}
+.clk-pill{display:inline-block;margin-top:14px;background:var(--coral);color:var(--ink);font-weight:900;font-size:22px;border-radius:999px;padding:8px 22px;opacity:0;transition:opacity .3s ease-out}
+.clock-stage.s3 .clk-pill{opacity:1}
 .clock-phone{position:relative;flex:0 0 auto}
 .clock-phone .phone{width:min(21vw,290px);background:#2E2A5C;box-shadow:0 0 0 2px rgba(246,239,226,.28),0 0 0 9px rgba(255,217,138,.06),0 30px 70px rgba(0,0,0,.45)}
 .clock-phone .phone img{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
@@ -263,7 +263,7 @@ h1,h2,h3,p{margin:0}
   .tl-fill{display:none}
   .cue{left:20px;transform:none;bottom:16px;flex-direction:column;align-items:flex-start;gap:2px}.cue-t{display:none}
   .clock-stage.nudge-d .clock-body,.clock-stage.nudge-u .clock-body{transform:none}
-  .clock-stage.nudge-d .clock-main{transform:translateY(-12px)}.clock-stage.nudge-u .clock-main{transform:translateY(12px)}
+
   .clock-main{transition:transform .25s ease-out}
   .clock-main{top:100px}
   .flip{height:56px}.flip .num{font-size:56px}
@@ -272,7 +272,7 @@ h1,h2,h3,p{margin:0}
   .clk-wave{position:absolute;right:0;top:8px;height:40px;margin:0;gap:4px}.clk-wave i{width:6px}
   .clk-pill{position:absolute;right:0;top:12px;font-size:13px;padding:5px 12px;margin:0}
   .clock-phone{position:absolute;left:50%;top:auto;bottom:46px;transform:translateX(-50%)}
-  .clock-phone .phone{width:clamp(120px,calc((100vh - 290px) * .462),74vw);padding:5px;border-radius:30px}
+  .clock-phone .phone{width:clamp(120px,calc((100vh - 290px) * .462),74vw);width:clamp(120px,calc((100svh - 290px) * .462),74vw);padding:5px;border-radius:30px}
   .clock-phone .phone img{border-radius:25px}
   .cue{left:50%;transform:translateX(-50%);bottom:10px;flex-direction:row;align-items:center;gap:8px}
   .cue-n{font-size:16px}.cue-n b{font-size:20px}
@@ -287,7 +287,7 @@ h1,h2,h3,p{margin:0}
 }
 @media (max-width:767px) and (max-height:760px){
   .clk-desc{display:none}
-  .clock-phone .phone{width:clamp(120px,calc((100vh - 250px) * .462),74vw)}
+  .clock-phone .phone{width:clamp(120px,calc((100vh - 250px) * .462),74vw);width:clamp(120px,calc((100svh - 250px) * .462),74vw)}
 }
 
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.shot{opacity:1!important;transform:none!important}}
@@ -525,8 +525,8 @@ var IM={home:'data:image/webp;base64,UklGRhRXAABXRUJQVlA4IAhXAABwVwGdASqGAUwDPlE
 var S=[['23:41','ねる','ねる前に「ねる」をひと押し。iPhoneを枕元に置いて眠るだけ。','home'],['0:08','寝ついた','横になって27分。ここから眠りの深さをはかります。','rec'],['2:14','いびき','時刻・長さ・大きさと録音を残します。','snore'],['6:15','ゆとり','起きたい時刻の前の「ゆとり」。いちばん浅い眠りを待っています。','home'],['6:21','おきて','浅くなった瞬間に、そっと起こします。','alarm'],['6:22','睡眠スコア','朝はスコアとふりかえり。','result']];
 var cur=-1;
 function go(k){if(k===cur)return;var prev=cur;cur=k;var s=S[k];
-  if(prev>=0&&!reduce.matches){clk.classList.add('out');setTimeout(function(){clk.textContent=s[0];clk.classList.remove('out');clk.classList.add('pre');void clk.offsetWidth;clk.classList.remove('pre');},250);}else clk.textContent=s[0];
-  var cm=document.querySelector('.clock-main');if(prev>=0&&!reduce.matches){cm.classList.add('swap');setTimeout(function(){lab.textContent=s[1];desc.textContent=s[2];cm.classList.remove('swap');},220);}else{lab.textContent=s[1];desc.textContent=s[2];}
+  var cm=document.querySelector('.clock-main');clearTimeout(go.t);
+  if(prev>=0&&!reduce.matches){cm.classList.add('swap');go.t=setTimeout(function(){clk.textContent=s[0];lab.textContent=s[1];desc.textContent=s[2];cm.classList.remove('swap');},170);}else{clk.textContent=s[0];lab.textContent=s[1];desc.textContent=s[2];}
   var fill=document.querySelector('.tl-fill');if(fill&&lis[k]){var a=lis[0].getBoundingClientRect(),b=lis[k].getBoundingClientRect();fill.style.height=(b.top-a.top)+'px';}
   document.getElementById('cueN').textContent='0'+(k+1);document.getElementById('cueT').textContent=k<5?'スクロールで次の時刻へ':'スクロールで「できること」へ';var cue=document.querySelector('.cue');cue.classList.remove('ping');void cue.offsetWidth;cue.classList.add('ping');
   im.classList.add('swap');setTimeout(function(){im.src=IM[s[3]];im.classList.remove('swap');},200);
@@ -554,7 +554,7 @@ function zone(dir){var r=sec.getBoundingClientRect(),vh=innerHeight;
   if(dir>0&&r.top>2&&r.top<vh*.5)return 'enter';
   if(dir<0&&r.bottom<vh-2&&r.bottom>vh*.5)return 'enterUp';
   return false;}
-function nudge(dir){stg.classList.remove('nudge-d','nudge-u');void stg.offsetWidth;stg.classList.add(dir>0?'nudge-d':'nudge-u');clearTimeout(nudge.t);nudge.t=setTimeout(function(){stg.classList.remove('nudge-d','nudge-u');},260);}
+function nudge(dir){if(innerWidth<768)return;stg.classList.remove('nudge-d','nudge-u');void stg.offsetWidth;stg.classList.add(dir>0?'nudge-d':'nudge-u');clearTimeout(nudge.t);nudge.t=setTimeout(function(){stg.classList.remove('nudge-d','nudge-u');},260);}
 function step(dir){var z=zone(dir);if(!z)return;
   if(z==='enter'){toStage(0);return;}
   if(z==='enterUp'){toStage(5);return;}
