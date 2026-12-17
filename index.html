@@ -175,8 +175,8 @@ h1,h2,h3,p{margin:0}
 .ghost-clock .colon{animation:blinkc 1s steps(1) infinite}
 @keyframes blinkc{50%{opacity:.15}}
 .hero-body{z-index:1}
-.clock{height:720vh;position:relative;background:var(--ink)}
-.clock-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:none;overscroll-behavior:none;color:var(--paper);background:var(--ink);transition:background .8s}
+.clock{height:480vh;position:relative;background:var(--ink)}
+.clock-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--paper);background:var(--ink);transition:background .8s}
 .clock-stage.warm{background:linear-gradient(#1A1640,#4A2E5C)}
 .eyebrow{position:absolute;left:50%;top:28px;transform:translateX(-50%);font-weight:900;font-size:15px;letter-spacing:.2em;opacity:.7}
 .tl{position:absolute;left:4vw;top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5.6vh}
@@ -561,26 +561,6 @@ function step(dir){var z=zone(dir);if(!z)return;
   // 段の真ん中からずれていたら、まず今の段にそろえる
   if(Math.abs(scrollY-posOf(cur))>40){toStage(cur);return;}
   nudge(dir);toStage(cur+dir);}
-addEventListener('wheel',function(e){var now=Date.now(),abs=Math.abs(e.deltaY),dir=e.deltaY>0?1:-1;
-  if(abs<1)return;
-  var gap=now-lastWheel;lastWheel=now;var prevAbs=lastAbs;lastAbs=abs;
-  if(now<lockUntil){e.preventDefault();return;}               // 動いている0.7秒だけ止める
-  // 進んだ直後の「だんだん弱まる」スクロール＝惰性 → 進まない
-  var inertia=gap<120&&abs<=prevAbs*1.05+1&&dir===lastDir;
-  if(exited){if(inertia){e.preventDefault();return;}exited=false;}  // セクションを抜けた直後の惰性も止める
-  var z=zone(dir);if(!z){acc=0;lastDir=dir;return;}
-  e.preventDefault();
-  if(dir!==lastDir)acc=0;lastDir=dir;
-  if(z!==true||Math.abs(scrollY-posOf(cur))>40){acc=0;step(dir);return;}
-  if(inertia){nudge(dir);return;}
-  acc+=abs;if(acc<24)return;
-  acc=0;step(dir);},{passive:false});
-var ty=null,tmoved=false;
-addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tmoved=false;},{passive:true});
-addEventListener('touchmove',function(e){if(ty===null)return;var dy=ty-e.touches[0].clientY,dir=dy>0?1:-1;
-  if(Date.now()<lockUntil||zone(dir)){if(e.cancelable)e.preventDefault();if(!tmoved&&Math.abs(dy)>36&&Date.now()>=lockUntil){tmoved=true;step(dir);}}},{passive:false});
-addEventListener('touchend',function(){ty=null;},{passive:true});
-addEventListener('keydown',function(e){var k=e.key,dir=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;if(!dir)return;if(zone(dir)){e.preventDefault();if(Date.now()>=lockUntil)step(dir);}});
 [].forEach.call(document.querySelectorAll('.tl button'),function(b){b.addEventListener('click',function(){toStage(+b.dataset.k);});});
 
 })();
