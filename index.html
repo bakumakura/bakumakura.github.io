@@ -194,6 +194,9 @@ h1,h2,h3,p{margin:0}
 .step .pill{display:inline-block;margin-top:18px;background:var(--coral);color:var(--ink);font-weight:900;font-size:20px;border-radius:999px;padding:8px 22px}
 .step .phone{width:260px;background:#2E2A5C;box-shadow:0 0 0 2px rgba(246,239,226,.28),0 30px 70px rgba(0,0,0,.45)}
 /* 6:21 おきて：オレンジの帯 */
+.step.okite2:after,.step.score2:after{content:'';position:absolute;left:calc(50vw + 11px);top:0;width:3px;background:var(--ink);opacity:.35;pointer-events:none}
+.step.okite2:after{bottom:0}
+.step.score2:after{height:158px}
 .step.okite2{background:var(--coral);color:var(--ink);margin:0 -50vw;padding:90px calc(50vw + 0px) 90px calc(50vw + 56px);margin-bottom:110px}
 .step.okite2 .t{color:var(--ink)}
 .step.okite2 .t:before,.step.score2 .t:before{background:var(--ink);box-shadow:none}
@@ -216,6 +219,8 @@ h1,h2,h3,p{margin:0}
   .night-head p{font-size:14px}
   .steps{margin-top:44px}
   .steps:before{left:7px;bottom:80px}
+  .step.okite2:after,.step.score2:after{left:calc(50vw + 7px)}
+  .step.score2:after{height:88px}
   .step{grid-template-columns:1fr;gap:22px;padding:0 0 70px 36px}
   .step .t:before{left:-36px;width:17px;height:17px;margin-top:-8.5px}
   .step .t{font-size:72px}
